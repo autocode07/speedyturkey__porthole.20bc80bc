@@ -1,0 +1,11 @@
+name: porthole
+dependencies:
+  - python=3.6
+  - pymysql
+  - psycopg2
+  - xlsxwriter
+  - SQLAlchemy
+  - pip:
+    - flask-bootstrap==3.3.7.1
+    - Flask-WTF==0.14.2
+    - Flask==0.12.2
