@@ -14,12 +14,13 @@ RE_SQL_STATEMENT = re.compile(''';(?=(?:[^"'`]*["'`][^"'`]*["'`])*[^"'`]*$)''')
 class QueryResult(object):
     """Represent result data from an executed query. Includes capability to write results as json."""
 
-    def __init__(self, result_count=None, field_names=None, result_data=None, row_proxies=None):
+    def __init__(self, result_count=None, field_names=None, result_data=None,
+        row_proxies=None):
+        """TODO: Implement this function"""
         self.result_count = result_count
         self.field_names = field_names
-        self.result_data = [RowDict(fields=field_names, values=row) for row in result_data]
+        self.result_data = result_data
         self.row_proxies = row_proxies
-        self.field_index = {field: idx for idx, field in enumerate(field_names)}
 
     @staticmethod
     def json_converter(obj):
