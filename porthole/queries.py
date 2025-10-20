@@ -210,7 +210,9 @@ class QueryReader(object):
         """Given placeholder to be replaced, get name of parameter from w/in the pattern and lookup parameter value."""
         name_reg = re.compile('[a-zA-z_]+')
         param_name = name_reg.search(to_be_replaced).group()
-        return self.params.get(param_name)
+        if self.params and param_name in self.params:
+            return self.params[param_name]
+        return None
 
     def validate(self):
         """Check whether any placeholders have not been provided a replacement value."""
