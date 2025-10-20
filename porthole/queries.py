@@ -177,12 +177,7 @@ class QueryReader(object):
             self.validate()
 
     def __repr__(self):
-        if self.sql:
-            return self.sql
-        elif self.raw_sql:
-            return self.raw_sql
-        else:
-            return "< QueryReader object >"
+        return f"QueryResult(result_count={self.result_count}, field_names={self.field_names})"
 
     def read(self):
         """Reads and stores query contents"""
